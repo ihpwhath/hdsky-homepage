@@ -1,5 +1,5 @@
 // HIG Liquid Glass 新版 Service Worker：骨架 cache-first，第二次本地读
-const SHELL_CACHE = 'hig-shell-v31'
+const SHELL_CACHE = 'hig-shell-v33'
 const WALLPAPER_CACHE = 'hig-wallpaper-v1'
 const WALLPAPER_KEY = 'cached_wallpaper_url'
 const SHELL_ASSETS = [
