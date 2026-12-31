@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   if ('serviceWorker' in navigator) {
-    /* local extension: no service worker */
+    navigator.serviceWorker.register('./sw2.js').catch(() => {});
   }
 
   // ═══════════════════════════════════
@@ -629,7 +629,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           } else if (savedUrl) {
             _lastWallpaperUrl = savedUrl;
-            applyWallpaper('https://hdsky.us.ci/proxy/img?u=' + encodeURIComponent(savedUrl));
+            applyWallpaper('/proxy/img?u=' + encodeURIComponent(savedUrl));
             displayWallpaperCredit();
             _wallpaperFetching = false;
             return;
@@ -657,19 +657,19 @@ document.addEventListener('DOMContentLoaded', () => {
               if (lastDate === today && lastSuccess) { _wallpaperFetching = false; return; }
             }
           } else if (savedUrl) {
-            applyWallpaper('https://hdsky.us.ci/proxy/img?u=' + encodeURIComponent(savedUrl));
+            applyWallpaper('/proxy/img?u=' + encodeURIComponent(savedUrl));
             displayWallpaperCredit();
             if (lastDate === today && lastSuccess) { _wallpaperFetching = false; return; }
           }
         }
       } catch { /* Cache API 不可用 */ }
 
-      const resp = await fetch('https://hdsky.us.ci/proxy/bing', { cache: 'no-store' });
+      const resp = await fetch('/proxy/bing', { cache: 'no-store' });
       if (resp.ok) {
         const data = await resp.json();
         if (data?.images?.[0]) {
           const rawUrl = 'https://www.bing.com' + data.images[0].url;
-          const fallbackUrl = 'https://hdsky.us.ci/proxy/img?u=' + encodeURIComponent(rawUrl);
+          const fallbackUrl = '/proxy/img?u=' + encodeURIComponent(rawUrl);
           if (data.images[0].copyright) {
             localStorage.setItem(WP_COPYRIGHT_KEY, data.images[0].copyright);
           }
@@ -717,7 +717,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), 3000);
-        const resp = await fetch(`https://hdsky.us.ci/proxy/ping?u=${encodeURIComponent(endpoint)}`, {
+        const resp = await fetch(`/proxy/ping?u=${encodeURIComponent(endpoint)}`, {
           method: 'GET',
           cache: 'no-store',
           signal: ctrl.signal
@@ -1646,3 +1646,24 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 });
+
+/* 横竖屏切换重算壁纸与玻璃 */
+(function(){
+  var t;
+  function refit(){
+    clearTimeout(t);
+    t=setTimeout(function(){
+      ['wallpaper','wallpaper-overlay'].forEach(function(id){
+        var el=document.getElementById(id);
+        if(!el) return;
+        el.style.backgroundSize='cover';
+        el.style.backgroundRepeat='no-repeat';
+        el.style.backgroundPosition='center center';
+        void el.offsetHeight;
+      });
+      window.dispatchEvent(new Event('resize'));
+    },120);
+  }
+  window.addEventListener('orientationchange',refit);
+  window.addEventListener('resize',refit);
+})();
