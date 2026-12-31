@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "hdsky 主页",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "hdsky 本地主页，页面打包在插件里，断网也能开，云同步走邮箱登录",
   "chrome_url_overrides": {
     "newtab": "index.html"
