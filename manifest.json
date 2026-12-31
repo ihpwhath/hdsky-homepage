@@ -1,12 +1,9 @@
 {
   "manifest_version": 3,
   "name": "hdsky 主页",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "hdsky 本地主页，页面打包在插件里，断网也能开，云同步走邮箱登录",
-  "chrome_url_overrides": {
-    "newtab": "index.html"
-  },
-  "icons": {
-    "128": "favicon.svg"
-  }
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "host_permissions": ["https://hdsky.us.ci/*", "https://sync.hdsky.us.ci/*"],
+  "icons": { "128": "favicon.svg" }
 }
