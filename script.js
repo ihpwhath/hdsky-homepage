@@ -629,7 +629,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           } else if (savedUrl) {
             _lastWallpaperUrl = savedUrl;
-            applyWallpaper(savedUrl, '/proxy/img?u=' + encodeURIComponent(savedUrl));
+            applyWallpaper('https://hdsky.us.ci/proxy/img?u=' + encodeURIComponent(savedUrl));
             displayWallpaperCredit();
             _wallpaperFetching = false;
             return;
@@ -657,7 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
               if (lastDate === today && lastSuccess) { _wallpaperFetching = false; return; }
             }
           } else if (savedUrl) {
-            applyWallpaper(savedUrl, '/proxy/img?u=' + encodeURIComponent(savedUrl));
+            applyWallpaper('https://hdsky.us.ci/proxy/img?u=' + encodeURIComponent(savedUrl));
             displayWallpaperCredit();
             if (lastDate === today && lastSuccess) { _wallpaperFetching = false; return; }
           }
@@ -669,13 +669,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = await resp.json();
         if (data?.images?.[0]) {
           const rawUrl = 'https://www.bing.com' + data.images[0].url;
-          const fallbackUrl = '/proxy/img?u=' + encodeURIComponent(rawUrl);
+          const fallbackUrl = 'https://hdsky.us.ci/proxy/img?u=' + encodeURIComponent(rawUrl);
           if (data.images[0].copyright) {
             localStorage.setItem(WP_COPYRIGHT_KEY, data.images[0].copyright);
           }
           localStorage.setItem(WP_URL_KEY, rawUrl);
           _lastWallpaperUrl = rawUrl;
-          applyWallpaper(rawUrl, fallbackUrl);
+          applyWallpaper(fallbackUrl); // 同源代理壁纸，官方玻璃引擎可采样
           displayWallpaperCredit();
           localStorage.setItem(WP_DATE_KEY, today);
           _wallpaperFetching = false;
