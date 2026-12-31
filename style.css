@@ -1935,15 +1935,6 @@ body.offline #offline-badge {
 ::view-transition-new(root) { z-index: 2; }
 
 /* 玻璃材质三模式（此前只有按钮没有样式，补齐） */
-body[data-glass-mode="tinted"] .glass-panel,
-body[data-glass-mode="tinted"] .search-bar,
-body[data-glass-mode="tinted"] .modal-content,
-body[data-glass-mode="tinted"] .control-btn,
-body[data-glass-mode="tinted"] .glass-btn {
-  background: rgba(20, 24, 40, 0.42) !important;
-  backdrop-filter: blur(24px) saturate(1.4) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(1.4) !important;
-}
 body[data-glass-mode="opaque"] .glass-panel,
 body[data-glass-mode="opaque"] .search-bar,
 body[data-glass-mode="opaque"] .modal-content,
@@ -1959,4 +1950,72 @@ body[data-glass-mode="opaque"] .glass-btn {
 :root[data-theme="dark"] body[data-glass-mode="opaque"] .control-btn,
 :root[data-theme="dark"] body[data-glass-mode="opaque"] .glass-btn {
   background: rgba(28, 28, 32, 0.97) !important;
+}
+
+/* ═══════════════════════════════════
+   Liquid Glass 折射增强（2026-12-31）
+   只套重要交互控件：搜索框 / 顶部底部控制按钮 / 设置等面板 / 模式切换
+   书签卡片不套，保持清晰。SVG feDisplacementMap 真折射 + 边缘高光
+   ═══════════════════════════════════ */
+:root { --lg-spring: 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* 折射层：先写普通毛玻璃兜底，再叠 SVG 折射（不支持的浏览器自动用上一行） */
+.search-bar::before,
+.glass-panel::before {
+  backdrop-filter: blur(14px) saturate(1.8) brightness(1.06);
+  backdrop-filter: url(#lg-refract) blur(14px) saturate(1.8) brightness(1.06);
+}
+.control-btn,
+.add-btn {
+  backdrop-filter: blur(10px) saturate(1.8) brightness(1.06);
+  backdrop-filter: url(#lg-refract) blur(10px) saturate(1.8) brightness(1.06);
+  transition: transform var(--lg-spring), background var(--lg-spring),
+    box-shadow var(--lg-spring), opacity 0.25s ease, color 0.25s ease;
+}
+/* 顶部弧形高光：细白边 + 顶部内发光 */
+.control-btn {
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255,255,255,0.95),
+    inset 0 8px 12px -6px rgba(255,255,255,0.55),
+    inset 1px 0 0 0 rgba(255,255,255,0.40),
+    inset 0 -1px 0 0 rgba(0,0,0,0.08),
+    inset -1px 0 0 0 rgba(0,0,0,0.05),
+    var(--glass-shadow);
+}
+/* 按压：膨胀变奶白，放手弹簧回弹 */
+.control-btn:active,
+.add-btn:active {
+  transform: scale(1.14);
+  opacity: 1;
+  background: linear-gradient(145deg, rgba(255,255,255,0.62), rgba(255,255,255,0.38));
+}
+.search-bar { transition: transform var(--lg-spring), box-shadow var(--lg-spring); }
+.search-bar:focus-within { transform: scale(1.012); }
+.glass-btn, .glass-btn-sm, .engine-toggle {
+  transition: transform var(--lg-spring), background var(--lg-spring);
+}
+.glass-btn:active, .glass-btn-sm:active, .engine-toggle:active {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.45);
+}
+/* 不透明模式：关折射，保持原有实色 */
+body[data-glass-mode="opaque"] .search-bar::before,
+body[data-glass-mode="opaque"] .glass-panel::before {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* 无 backdrop-filter 回退：半透明实色 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .control-btn, .add-btn { background: rgba(245,245,247,0.88); }
+  .search-bar::before, .glass-panel::before { background: rgba(245,245,247,0.88); }
+}
+/* 减少动效：关弹簧膨胀 */
+@media (prefers-reduced-motion: reduce) {
+  .control-btn, .add-btn, .search-bar, .glass-btn, .glass-btn-sm, .engine-toggle {
+    transition: none;
+  }
+  .control-btn:active, .add-btn:active, .search-bar:focus-within,
+  .glass-btn:active, .glass-btn-sm:active, .engine-toggle:active {
+    transform: none;
+  }
 }

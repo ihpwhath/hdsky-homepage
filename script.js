@@ -53,7 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
   
   const modeToggle = document.getElementById('mode-toggle');
   const iconTransparent = document.getElementById('mode-icon-transparent');
-  const iconTinted = document.getElementById('mode-icon-tinted');
   const iconOpaque = document.getElementById('mode-icon-opaque');
 
   const root = document.documentElement;
@@ -336,15 +335,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // ═══════════════════════════════════
   // 4. 玻璃模式切换
   // ═══════════════════════════════════
-  const GLASS_MODES = ['transparent', 'tinted', 'opaque'];
-  const MODE_LABELS = { transparent: '通透模式', tinted: '色调模式', opaque: '实体模式' };
+  const GLASS_MODES = ['transparent', 'opaque'];
+  const MODE_LABELS = { transparent: '通透模式', opaque: '实体模式' };
   let currentMode = localStorage.getItem('hig_glass_mode') || 'transparent';
   document.body.setAttribute('data-glass-mode', currentMode);
 
   function updateModeIcon() {
     if (!modeToggle) return;
     iconTransparent.style.display = currentMode === 'transparent' ? '' : 'none';
-    iconTinted.style.display = currentMode === 'tinted' ? '' : 'none';
     iconOpaque.style.display = currentMode === 'opaque' ? '' : 'none';
     modeToggle.title = MODE_LABELS[currentMode];
   }
