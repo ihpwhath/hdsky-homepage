@@ -2050,3 +2050,29 @@ html, body { background: #0f0c29; height: 100%; min-height: 100dvh; overscroll-b
   background-position: center center !important;
 }
 html, body { overflow-x: hidden !important; max-width: 100vw; }
+
+/* mobilefix-20261231：手机小圆按钮 + 搜索单层 + 性能降级 */
+.lg-btn-mount{flex:0 0 auto !important;width:44px !important;height:44px !important}
+button.lg-round-btn{width:44px !important;height:44px !important;min-width:44px !important;max-width:44px !important;min-height:44px !important;max-height:44px !important;padding:0 !important;border-radius:50% !important;background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border:1px solid rgba(255,255,255,.35) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 10px rgba(0,0,0,.14) !important;color:var(--text-primary) !important}
+.lg-round-btn .lg-icon-slot{display:grid !important;place-items:center !important;line-height:0}
+.lg-round-btn svg{width:20px !important;height:20px !important}
+.search-bar{padding:0 !important;background:transparent !important;box-shadow:none !important;border-radius:999px !important}
+.search-bar::before,.search-bar::after{content:none !important;display:none !important}
+.search-input-wrapper{position:relative !important}
+.lg-search-mount{flex:1 1 auto !important;display:flex !important;min-width:0 !important}
+.lg-search-mount>*{flex:1 1 auto !important;width:100% !important;min-width:0 !important}
+.lg-search-input{background:transparent !important}
+.lg-search-input input{padding-right:46px !important;background:transparent !important}
+.engine-toggle{position:absolute !important;right:7px !important;top:50% !important;transform:translateY(-50%) !important;z-index:3 !important;width:36px !important;height:36px !important;border-radius:50% !important}
+.engine-toggle:hover{transform:translateY(-50%) scale(1.05) !important}
+.engine-toggle:active{transform:translateY(-50%) scale(.92) !important}
+@media (max-width:640px){
+  .top-nav-bar{top:14px !important;left:14px !important;gap:10px !important}
+  .top-nav-right{left:auto !important;right:14px !important}
+  .lg-fixed-bl{bottom:16px !important;left:14px !important}
+  .lg-fixed-br{bottom:16px !important;right:14px !important}
+  /* 书签/时钟降级静态磨砂：只保留大卡一层 blur，书签项无 blur */
+  .bookmark-group-card,#clock-wrapper{background:rgba(255,255,255,.16) !important;backdrop-filter:blur(12px) saturate(1.4) !important;-webkit-backdrop-filter:blur(12px) saturate(1.4) !important}
+  .bookmark-item{background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+  .add-btn{width:44px !important;height:44px !important}
+}

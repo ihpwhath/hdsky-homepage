@@ -228,8 +228,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hour24 < 5)      greet = '夜深了 🌙';
     else if (hour24 < 7)  greet = '清晨好 ☀️';
     else if (hour24 < 12) greet = '上午好 ☀️';
-    else if (hour24 < 14) greet = '中午好 🌞';
-    else if (hour24 < 18) greet = '下午好 🌤️';
+    else if (hour24 < 14) greet = '中午好 ☀️';
+    else if (hour24 < 18) greet = '下午好 ☀️';
     else if (hour24 < 22) greet = '晚上好 🌆';
     else                  greet = '夜深了 🌙';
     greetingEl.textContent = userName ? `${greet}，${userName}` : greet;
@@ -284,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ═══════════════════════════════════
   // 3. 壁纸视差效果（性能节流）
   // ═══════════════════════════════════
-  let parallaxActive = true;
+  let parallaxActive = !(window.matchMedia && window.matchMedia('(max-width: 640px)').matches); // 手机端关视差保流畅
 
   // 无障碍：检测 prefers-reduced-motion，优先于用户主动关闭
   if (window.matchMedia) {
@@ -668,7 +668,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (resp.ok) {
         const data = await resp.json();
         if (data?.images?.[0]) {
-          const rawUrl = 'https://www.bing.com' + data.images[0].url;
+          let rawUrl = 'https://www.bing.com' + data.images[0].url;
+          if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) rawUrl = rawUrl.replace(/_1920x1080|_UHD/g, '_1280x720'); // 手机壁纸降分辨率
           const fallbackUrl = '/proxy/img?u=' + encodeURIComponent(rawUrl);
           if (data.images[0].copyright) {
             localStorage.setItem(WP_COPYRIGHT_KEY, data.images[0].copyright);
