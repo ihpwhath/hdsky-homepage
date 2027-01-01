@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "hdsky 主页",
-  "version": "2.4.0",
-  "description": "hdsky 本地主页，页面打包在插件里，断网也能开，云同步走邮箱登录",
+  "version": "2.5.0",
+  "description": "hdsky 液态玻璃本地主页，资源全量打包在插件内，断网也能瞬开，支持邮箱云同步",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
@@ -11,6 +11,6 @@
     "https://sync.hdsky.us.ci/*"
   ],
   "icons": {
-    "128": "favicon.svg"
+    "128": "assets/icon-128.png"
   }
 }

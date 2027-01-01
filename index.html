@@ -6,23 +6,7 @@
   <meta name="theme-color" content="#0b0e14">
   <title>新标签页 — HIG Liquid Glass</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <script>
-    (function(){
-      try {
-        var t = localStorage.getItem('hig_theme') || 'auto';
-        var dark = t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        var root = document.documentElement;
-        root.setAttribute('data-theme', dark ? 'dark' : 'light');
-        root.classList.toggle('dark', dark);
-        root.style.colorScheme = dark ? 'dark' : 'light';
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', dark ? '#0b0e14' : '#e8edf5');
-        var gm = localStorage.getItem('hig_glass_mode');
-        if (gm && gm !== 'transparent') localStorage.setItem('hig_glass_mode', 'transparent');
-        localStorage.removeItem('hig_wallpaper_favorite');
-      } catch (e) {}
-    })();
-  </script>
+  <script src="./theme-boot.js"></script>
   <script type="module" crossorigin src="./assets/app.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
   <link rel="stylesheet" crossorigin href="./assets/app.css">
