@@ -1,4 +1,4 @@
-import{Mn as e,Nn as t,Vn as n}from"./app.js";import{n as r,r as i}from"./Dialogs-XwQRcBJs.js";var a=1e3,o=2.27,s=new Float32Array([-1,1,0,1,-1,-1,0,0,1,1,1,1,-1,-1,0,0,1,-1,1,0,1,1,1,1]),c=`#version 300 es
+import{Mn as e,Nn as t,Vn as n}from"./app.js";import{n as r,r as i}from"./Dialogs-rF1irHC7.js";var a=1e3,o=2.27,s=new Float32Array([-1,1,0,1,-1,-1,0,0,1,1,1,1,-1,-1,0,0,1,-1,1,0,1,1,1,1]),c=`#version 300 es
 in vec2 aPos;
 in vec2 aUv;
 out vec2 vUv;

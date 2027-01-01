@@ -1,16 +1,31 @@
 {
   "manifest_version": 3,
   "name": "hdsky 主页",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "hdsky 液态玻璃本地主页，资源全量打包在插件内，断网也能瞬开，支持邮箱云同步",
   "chrome_url_overrides": {
     "newtab": "index.html"
+  },
+  "action": {
+    "default_title": "打开 hdsky 主页",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
   },
   "host_permissions": [
     "https://hdsky.us.ci/*",
     "https://sync.hdsky.us.ci/*"
   ],
   "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
     "128": "assets/icon-128.png"
   }
 }
