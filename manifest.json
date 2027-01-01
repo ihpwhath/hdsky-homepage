@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "hdsky 主页",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "description": "hdsky 液态玻璃本地主页，资源全量打包在插件内，断网也能瞬开，支持邮箱云同步",
   "chrome_url_overrides": {
     "newtab": "index.html"
